@@ -1,0 +1,11 @@
+name: TestApp
+options:
+  bundleId: com.test.app
+  deploymentTarget: iOS17
+  DevelopmentLanguage: en
+targets:
+  TestApp:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/App

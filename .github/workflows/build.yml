@@ -1,0 +1,36 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install xtool
+        run: |
+          brew install xtool
+
+      - name: Setup xtool
+        run: |
+          xtool setup --non-interactive
+
+      - name: Build iOS
+        run: |
+          xtool build
+
+      - name: Create IPA
+        run: |
+          xtool package --output App.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: app.ipa
+          path: App.ipa
